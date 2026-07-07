@@ -1,0 +1,46 @@
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  color: #1f2933;
+  font-family: 'Segoe UI Variable Text', 'Segoe UI', sans-serif;
+  background: #fcfaf7;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+a,
+button,
+input,
+textarea,
+select {
+  transition:
+    box-shadow 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #854d0e;
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin-top: 0;
+}

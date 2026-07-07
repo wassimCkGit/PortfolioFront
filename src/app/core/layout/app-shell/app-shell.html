@@ -1,0 +1,23 @@
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<div class="shell">
+  <app-navbar
+    [authenticated]="true"
+    [menuExpanded]="menuOpen()"
+    [user]="user()"
+    (signOut)="logout()"
+    (toggleMenu)="toggleMenu()"
+  />
+
+  <div class="shell__body">
+    <app-side-menu
+      [collapsed]="!menuOpen()"
+      [items]="navigationItems()"
+      (navigate)="closeMenu()"
+    />
+
+    <main class="shell__content" id="main-content" tabindex="-1">
+      <router-outlet />
+    </main>
+  </div>
+</div>

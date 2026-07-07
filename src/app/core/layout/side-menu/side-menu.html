@@ -1,0 +1,26 @@
+<nav
+  aria-label="Portfolio navigation"
+  class="side-menu"
+  id="portfolio-navigation"
+  [class.side-menu--collapsed]="collapsed()"
+>
+  <ul class="side-menu__list">
+    @for (item of items(); track item.path) {
+      <li>
+        <a
+          class="side-menu__link"
+          [routerLink]="['/app', item.path]"
+          routerLinkActive="side-menu__link--active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          (click)="navigate.emit()"
+        >
+          <span aria-hidden="true" class="side-menu__icon">{{ item.icon }}</span>
+          <span class="side-menu__content">
+            <span class="side-menu__label">{{ item.label }}</span>
+            <span class="side-menu__description">{{ item.description }}</span>
+          </span>
+        </a>
+      </li>
+    }
+  </ul>
+</nav>

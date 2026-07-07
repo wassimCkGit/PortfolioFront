@@ -1,0 +1,26 @@
+<section aria-labelledby="portfolio-section-title" class="portfolio-page">
+  <header class="portfolio-page__header">
+    <p class="portfolio-page__eyebrow">Private workspace</p>
+    <h1 id="portfolio-section-title" class="portfolio-page__title">{{ section().label }}</h1>
+    <p class="portfolio-page__summary">{{ section().description }}</p>
+  </header>
+
+  <div class="portfolio-page__grid">
+    <article class="portfolio-page__card">
+      <h2>Purpose</h2>
+      <p>
+        This placeholder establishes the route, title, and content region for the <strong>{{ section().label }}</strong>
+        module. Replace this area with the real feature when that section is implemented.
+      </p>
+    </article>
+
+    <article class="portfolio-page__card">
+      <h2>Suggested next step</h2>
+      <p>
+        Add a dedicated feature component or child route for this section, then update the shared navigation model if
+        the information architecture evolves.
+      </p>
+      <a class="portfolio-page__link" routerLink="/app/overview">Back to overview</a>
+    </article>
+  </div>
+</section>

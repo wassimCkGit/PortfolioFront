@@ -1,0 +1,56 @@
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background:
+    radial-gradient(circle at top, rgb(196 162 126 / 0.18), transparent 24rem),
+    linear-gradient(180deg, #f8f4ed 0%, #efe6d9 100%);
+}
+
+.login-page__panel {
+  width: min(100%, 32rem);
+  padding: 2rem;
+  border: 1px solid rgb(31 41 51 / 0.1);
+  border-radius: 1.5rem;
+  background: rgb(255 255 255 / 0.88);
+}
+
+.login-page__eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #854d0e;
+}
+
+.login-page__title {
+  margin: 0;
+}
+
+.login-page__summary {
+  margin: 1rem 0 1.5rem;
+  color: #52606d;
+}
+
+.login-page__action {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.9rem 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: #1f2933;
+  color: #fdfaf6;
+  font: inherit;
+}
+
+.login-page__action:disabled {
+  opacity: 0.7;
+}
+
+.login-page__link {
+  display: inline-flex;
+  margin-top: 1rem;
+  color: #1f2933;
+}

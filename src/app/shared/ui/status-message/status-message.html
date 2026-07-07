@@ -1,0 +1,4 @@
+<div [attr.aria-live]="variant() === 'error' ? 'assertive' : 'polite'" [attr.role]="role()" class="status-message">
+  <p class="status-message__title">{{ title() }}</p>
+  <p class="status-message__body">{{ message() }}</p>
+</div>

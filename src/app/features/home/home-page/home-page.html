@@ -1,0 +1,37 @@
+<main class="home">
+  <section class="home__hero">
+    <p class="home__eyebrow">Angular CV Platform</p>
+    <h1 #heading class="home__title" tabindex="-1">
+      A mature foundation for an interactive portfolio and private resume workspace.
+    </h1>
+    <p class="home__summary">
+      Public presentation on the outside, modular portfolio tooling on the inside. This starter is ready for
+      experience, projects, education, contact, and a private dashboard secured behind OIDC.
+    </p>
+
+    <div class="home__actions">
+      <a class="home__primary-action" [routerLink]="primaryRoute()">Open portfolio</a>
+      <a class="home__secondary-action" routerLink="/login">Login with OIDC</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="capabilities-title" class="home__grid">
+    <div class="home__panel">
+      <h2 id="capabilities-title">What this base already covers</h2>
+      <ul class="home__list">
+        <li>Strict Angular architecture with standalone components and lazy routes.</li>
+        <li>Signals-driven authentication state, guarded private shell, and token interceptor.</li>
+        <li>Typed navigation model ready for progressive module growth.</li>
+      </ul>
+    </div>
+
+    <div class="home__panel">
+      <h2>Next modules to plug in</h2>
+      <ul class="home__list">
+        <li>Timeline-based experience storytelling.</li>
+        <li>Project case studies with media and metrics.</li>
+        <li>Private editing workflows for draft content.</li>
+      </ul>
+    </div>
+  </section>
+</main>

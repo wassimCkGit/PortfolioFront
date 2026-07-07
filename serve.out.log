@@ -1,0 +1,194 @@
+
+> portfolio-front@0.0.0 start
+> ng serve
+
+❯ Building...
+✔ Building...
+Application bundle generation failed. [2.158 seconds] - 2026-07-05T16:07:59.984Z
+
+Watch mode enabled. Watching for file changes...
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names            |  Raw size
+main.js             | main             |  27.59 kB | 
+chunk-H5KYNHBY.js   | -                |   6.40 kB | 
+chunk-KJ6BY3EG.js   | -                |   1.12 kB | 
+chunk-VUJOFXKG.js   | -                | 938 bytes | 
+styles.css          | styles           | 713 bytes | 
+
+                    | Initial total    |  36.76 kB
+
+Lazy chunk files    | Names            |  Raw size
+chunk-BQOD34EM.js   | login-routes     |  13.41 kB | 
+chunk-4KCXOJJL.js   | home-routes      |  10.86 kB | 
+chunk-PKQZ2ZXJ.js   | portfolio-routes |   7.73 kB | 
+
+Application bundle generation complete. [0.761 seconds] - 2026-07-05T16:08:45.848Z
+
+NOTE: Raw file sizes do not reflect development server per-request transformations.
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m4200[22m/[39m
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names        | Raw size
+main.js             | main         | 27.59 kB | 
+chunk-UBPD5VLA.js   | -            |  6.45 kB | 
+
+Lazy chunk files    | Names        | Raw size
+chunk-B2Z22MRS.js   | login-routes | 13.41 kB | 
+chunk-YZGH6U3J.js   | home-routes  | 10.86 kB | 
+
+Application bundle generation complete. [0.966 seconds] - 2026-07-05T19:52:18.519Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names        | Raw size
+main.js             | main         | 27.59 kB | 
+chunk-SXJVNS63.js   | -            |  6.45 kB | 
+
+Lazy chunk files    | Names        | Raw size
+chunk-U6LGRSJS.js   | login-routes | 13.41 kB | 
+chunk-QRMBFIQJ.js   | home-routes  | 10.86 kB | 
+
+Application bundle generation complete. [0.257 seconds] - 2026-07-05T19:52:36.487Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names        | Raw size
+main.js             | main         | 27.59 kB | 
+chunk-UYSKP3SV.js   | -            |  6.43 kB | 
+
+Lazy chunk files    | Names        | Raw size
+chunk-OQJP2BLY.js   | login-routes | 13.41 kB | 
+chunk-RSILS5GH.js   | home-routes  | 10.86 kB | 
+
+Application bundle generation complete. [0.270 seconds] - 2026-07-05T19:53:03.375Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names            |  Raw size
+main.js             | main             |  27.59 kB | 
+chunk-UYSKP3SV.js   | -                |   6.43 kB | 
+chunk-KJ6BY3EG.js   | -                |   1.12 kB | 
+chunk-VUJOFXKG.js   | -                | 938 bytes | 
+styles.css          | styles           | 713 bytes | 
+
+                    | Initial total    |  36.79 kB
+
+Lazy chunk files    | Names            |  Raw size
+chunk-OQJP2BLY.js   | login-routes     |  13.41 kB | 
+chunk-RSILS5GH.js   | home-routes      |  10.86 kB | 
+chunk-PKQZ2ZXJ.js   | portfolio-routes |   7.73 kB | 
+
+Application bundle generation complete. [0.411 seconds] - 2026-07-05T19:53:14.232Z
+
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names        | Raw size
+main.js             | main         | 27.59 kB | 
+chunk-5PVKA5HW.js   | -            |  6.46 kB | 
+
+Lazy chunk files    | Names        | Raw size
+chunk-P2BDSJTL.js   | login-routes | 13.41 kB | 
+chunk-HQ7IDHFX.js   | home-routes  | 10.86 kB | 
+
+Application bundle generation complete. [0.167 seconds] - 2026-07-05T19:55:54.853Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names            |  Raw size
+main.js             | main             |  27.59 kB | 
+chunk-5PVKA5HW.js   | -                |   6.46 kB | 
+chunk-KJ6BY3EG.js   | -                |   1.12 kB | 
+chunk-VUJOFXKG.js   | -                | 938 bytes | 
+styles.css          | styles           | 713 bytes | 
+
+                    | Initial total    |  36.81 kB
+
+Lazy chunk files    | Names            |  Raw size
+chunk-P2BDSJTL.js   | login-routes     |  13.41 kB | 
+chunk-HQ7IDHFX.js   | home-routes      |  10.86 kB | 
+chunk-PKQZ2ZXJ.js   | portfolio-routes |   7.73 kB | 
+
+Application bundle generation complete. [0.125 seconds] - 2026-07-05T19:56:47.396Z
+
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names            |  Raw size
+main.js             | main             |  27.59 kB | 
+chunk-5PVKA5HW.js   | -                |   6.46 kB | 
+chunk-KJ6BY3EG.js   | -                |   1.12 kB | 
+chunk-VUJOFXKG.js   | -                | 938 bytes | 
+styles.css          | styles           | 713 bytes | 
+
+                    | Initial total    |  36.81 kB
+
+Lazy chunk files    | Names            |  Raw size
+chunk-P2BDSJTL.js   | login-routes     |  13.41 kB | 
+chunk-HQ7IDHFX.js   | home-routes      |  10.86 kB | 
+chunk-PKQZ2ZXJ.js   | portfolio-routes |   7.73 kB | 
+
+Application bundle generation complete. [0.114 seconds] - 2026-07-05T19:56:48.246Z
+
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names        | Raw size
+main.js             | main         | 27.59 kB | 
+chunk-LT5QX3CE.js   | -            |  6.45 kB | 
+
+Lazy chunk files    | Names        | Raw size
+chunk-7536XE77.js   | login-routes | 13.41 kB | 
+chunk-PIWIMDQI.js   | home-routes  | 10.86 kB | 
+
+Application bundle generation complete. [0.120 seconds] - 2026-07-05T19:57:48.152Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names        | Raw size
+main.js             | main         | 27.59 kB | 
+chunk-FQHZM2QO.js   | -            |  6.48 kB | 
+
+Lazy chunk files    | Names        | Raw size
+chunk-VZUUG2RM.js   | login-routes | 13.41 kB | 
+chunk-A66P3LY2.js   | home-routes  | 10.86 kB | 
+
+Application bundle generation complete. [0.136 seconds] - 2026-07-05T20:01:15.498Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names            |  Raw size
+main.js             | main             |  27.59 kB | 
+chunk-FQHZM2QO.js   | -                |   6.48 kB | 
+chunk-KJ6BY3EG.js   | -                |   1.12 kB | 
+chunk-VUJOFXKG.js   | -                | 938 bytes | 
+styles.css          | styles           | 713 bytes | 
+
+                    | Initial total    |  36.83 kB
+
+Lazy chunk files    | Names            |  Raw size
+chunk-VZUUG2RM.js   | login-routes     |  13.41 kB | 
+chunk-A66P3LY2.js   | home-routes      |  10.86 kB | 
+chunk-PKQZ2ZXJ.js   | portfolio-routes |   7.73 kB | 
+
+Application bundle generation complete. [1.784 seconds] - 2026-07-07T06:56:53.030Z
+
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names        | Raw size
+main.js             | main         | 28.30 kB | 
+chunk-WYJWJXMO.js   | -            |  7.38 kB | 
+
+Lazy chunk files    | Names        | Raw size
+chunk-FNT44G7P.js   | login-routes | 13.41 kB | 
+chunk-LEKTMNEG.js   | home-routes  | 10.86 kB | 
+
+Application bundle generation complete. [0.645 seconds] - 2026-07-07T06:56:53.710Z
+
+Page reload sent to client(s).
+[2m9:00:27 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32m✨ new dependencies optimized: [33mangular-auth-oidc-client, @angular/core/rxjs-interop, rxjs[32m[39m
+[2m9:00:27 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32m✨ optimized dependencies changed. reloading[39m

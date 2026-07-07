@@ -1,0 +1,35 @@
+<main class="login-page">
+  <section aria-labelledby="login-title" class="login-page__panel">
+    <p class="login-page__eyebrow">Private access</p>
+    <h1 id="login-title" class="login-page__title">Login with OIDC</h1>
+    <p class="login-page__summary" id="login-help">
+      Use your identity provider to access the private portfolio workspace. In local development, the default
+      environment runs in mock mode until a real provider is configured.
+    </p>
+
+    @if (isLoading()) {
+      <app-status-message
+        message="Redirecting to the identity provider..."
+        title="Authentication in progress"
+        variant="info"
+      />
+    }
+
+    @if (error()) {
+      <app-status-message [message]="error() ?? ''" title="Authentication error" variant="error" />
+    }
+
+    <button
+      #loginButton
+      aria-describedby="login-help"
+      class="login-page__action"
+      type="button"
+      [disabled]="isLoading()"
+      (click)="login()"
+    >
+      Login with OIDC
+    </button>
+
+    <a class="login-page__link" routerLink="/">Back to public landing</a>
+  </section>
+</main>

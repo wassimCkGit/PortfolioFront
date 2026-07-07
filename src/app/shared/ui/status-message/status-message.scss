@@ -1,0 +1,17 @@
+.status-message {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border-left: 4px solid #854d0e;
+  border-radius: 0.75rem;
+  background: #f8f4ed;
+  color: #1f2933;
+}
+
+.status-message__title {
+  margin: 0 0 0.25rem;
+  font-weight: 700;
+}
+
+.status-message__body {
+  margin: 0;
+}

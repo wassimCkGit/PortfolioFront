@@ -1,0 +1,33 @@
+<header class="navbar">
+  <div class="navbar__brand">
+    <button
+      aria-controls="portfolio-navigation"
+      [attr.aria-expanded]="menuExpanded()"
+      class="navbar__menu-toggle"
+      type="button"
+      (click)="toggleMenu.emit()"
+    >
+      Menu
+    </button>
+
+    <a class="navbar__home-link" routerLink="/">
+      <span class="navbar__eyebrow">CV Portfolio</span>
+      <span class="navbar__title">Interactive Resume Platform</span>
+    </a>
+  </div>
+
+  <div class="navbar__actions">
+    @if (authenticated()) {
+      <div aria-label="Authenticated user" class="navbar__user">
+        <span class="navbar__user-name">{{ user()?.name }}</span>
+        <span class="navbar__user-role">{{ user()?.headline }}</span>
+      </div>
+
+      <button class="navbar__action" type="button" (click)="signOut.emit()">
+        Sign out
+      </button>
+    } @else {
+      <a class="navbar__action navbar__action--link" routerLink="/login">Login</a>
+    }
+  </div>
+</header>
