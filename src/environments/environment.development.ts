@@ -9,7 +9,7 @@ export const environment: AppEnvironment = {
     clientId: 'dev',
     redirectUri: 'https://isographical-fervid-gertrud.ngrok-free.dev/',
     postLogoutRedirectUri: 'https://isographical-fervid-gertrud.ngrok-free.dev/',
-    scope: 'openid profile acr basic web-origins email',
+    scope: 'openid profile acr basic web-origins portfolio-api-audience email',
     responseType: 'code',
   },
 };
