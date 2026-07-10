@@ -1,24 +1,28 @@
 <nav
   aria-label="Portfolio navigation"
-  class="side-menu"
+  class="side-menu border-r border-app-border/15 bg-app-surface-muted/90 p-5 max-[960px]:hidden"
   id="portfolio-navigation"
   [class.side-menu--collapsed]="collapsed()"
+  [class.side-menu--mobile-open]="mobileOpen()"
 >
-  <ul class="side-menu__list">
+  <ul class="grid list-none gap-3 p-0 m-0">
     @for (item of items(); track item.path) {
       <li>
         <a
-          class="side-menu__link"
+          [attr.aria-label]="collapsed() ? item.label : null"
+          class="side-menu__link grid items-start gap-4 rounded-2xl border border-transparent px-4 py-4 text-app-text no-underline transition-colors"
           [routerLink]="['/app', item.path]"
-          routerLinkActive="side-menu__link--active"
+          routerLinkActive="side-menu__link--active border-app-accent/30 bg-app-accent-soft"
           [routerLinkActiveOptions]="{ exact: true }"
           (click)="navigate.emit()"
         >
-          <span aria-hidden="true" class="side-menu__icon">{{ item.icon }}</span>
-          <span class="side-menu__content">
-            <span class="side-menu__label">{{ item.label }}</span>
-            <span class="side-menu__description">{{ item.description }}</span>
-          </span>
+          <span aria-hidden="true" class="inline-flex w-6 justify-center font-semibold text-app-accent">{{ item.icon }}</span>
+          @if (!collapsed()) {
+            <span class="flex flex-col gap-1">
+              <span class="font-bold">{{ item.label }}</span>
+              <span class="text-sm text-app-text-muted">{{ item.description }}</span>
+            </span>
+          }
         </a>
       </li>
     }

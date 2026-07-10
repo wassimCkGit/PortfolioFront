@@ -4,16 +4,16 @@
   place-items: center;
   padding: 1.5rem;
   background:
-    radial-gradient(circle at top, rgb(196 162 126 / 0.18), transparent 24rem),
-    linear-gradient(180deg, #f8f4ed 0%, #efe6d9 100%);
+    radial-gradient(circle at top, color-mix(in srgb, var(--color-app-warm-glow) 18%, transparent), transparent 24rem),
+    linear-gradient(180deg, var(--color-app-surface-muted) 0%, color-mix(in srgb, var(--color-app-bg-alt) 70%, var(--color-app-surface-muted)) 100%);
 }
 
 .login-page__panel {
   width: min(100%, 32rem);
   padding: 2rem;
-  border: 1px solid rgb(31 41 51 / 0.1);
+  border: 1px solid color-mix(in srgb, var(--color-app-border) 10%, transparent);
   border-radius: 1.5rem;
-  background: rgb(255 255 255 / 0.88);
+  background: color-mix(in srgb, var(--color-app-surface) 88%, transparent);
 }
 
 .login-page__eyebrow {
@@ -22,7 +22,7 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #854d0e;
+  color: var(--color-app-accent);
 }
 
 .login-page__title {
@@ -31,7 +31,7 @@
 
 .login-page__summary {
   margin: 1rem 0 1.5rem;
-  color: #52606d;
+  color: var(--color-app-text-muted);
 }
 
 .login-page__action {
@@ -40,8 +40,8 @@
   padding: 0.9rem 1.25rem;
   border: 0;
   border-radius: 999px;
-  background: #1f2933;
-  color: #fdfaf6;
+  background: var(--color-app-primary);
+  color: var(--color-app-contrast-text);
   font: inherit;
 }
 
@@ -52,5 +52,5 @@
 .login-page__link {
   display: inline-flex;
   margin-top: 1rem;
-  color: #1f2933;
+  color: var(--color-app-text);
 }

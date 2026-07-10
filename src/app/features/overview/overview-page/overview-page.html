@@ -1,0 +1,83 @@
+<section aria-labelledby="overview-title" class="grid gap-6 text-app-text">
+  <header class="rounded-3xl border border-app-border/15 bg-app-surface px-6 py-6 shadow-sm">
+    <p class="mb-2 text-xs font-bold tracking-[0.14em] uppercase text-app-accent">Private workspace</p>
+    <h1 id="overview-title" class="m-0">{{ section().label }}</h1>
+    <p class="mt-3 text-app-text-muted">{{ section().description }}</p>
+  </header>
+
+  <div class="grid gap-4 min-[721px]:grid-cols-2">
+    <article class="rounded-3xl border border-app-border/15 bg-app-surface px-6 py-6 shadow-sm">
+      <h2>API connection precedent</h2>
+      <p>
+        Trigger the first authenticated frontend-to-backend request and inspect the `/api/me` response shape from the
+        current environment configuration.
+      </p>
+      <button
+        type="button"
+        class="min-h-11 rounded-full border border-app-primary bg-app-primary px-4 py-3 text-app-contrast-text hover:bg-app-primary-hover"
+        [disabled]="state().status === 'loading'"
+        (click)="loadProfile()"
+      >
+        {{ state().status === 'loading' ? 'Loading /api/me...' : 'Load /api/me' }}
+      </button>
+    </article>
+
+    <article class="rounded-3xl border border-app-border/15 bg-app-surface px-6 py-6 shadow-sm" aria-live="polite">
+      <h2>Result</h2>
+
+      @switch (state().status) {
+        @case ('idle') {
+          <p class="text-app-text-muted">Run the request to display the authenticated identity payload.</p>
+        }
+        @case ('loading') {
+          <app-status-message
+            title="Loading API response"
+            message="The Overview page is waiting for the /api/me response."
+          />
+        }
+        @case ('error') {
+          <app-status-message
+            variant="error"
+            title="Request failed"
+            [message]="state().errorMessage ?? 'Unable to load profile details from the API right now.'"
+          />
+        }
+        @case ('success') {
+          @if (state().data; as response) {
+            <dl class="grid gap-3">
+              <div class="grid gap-1 border-b border-app-border/10 pb-3">
+                <dt class="font-bold">isAuthenticated</dt>
+                <dd class="m-0 text-app-text-muted">{{ response.isAuthenticated ? 'true' : 'false' }}</dd>
+              </div>
+              <div class="grid gap-1 border-b border-app-border/10 pb-3">
+                <dt class="font-bold">authenticationType</dt>
+                <dd class="m-0 text-app-text-muted">{{ response.authenticationType ?? 'None' }}</dd>
+              </div>
+              <div class="grid gap-1">
+                <dt class="font-bold">name</dt>
+                <dd class="m-0 text-app-text-muted">{{ response.name ?? 'Unknown' }}</dd>
+              </div>
+            </dl>
+
+            <section aria-labelledby="overview-claims-title" class="mt-6">
+              <h3 id="overview-claims-title">Claims</h3>
+
+              @if (response.claims.length > 0) {
+                <ul class="grid list-none gap-3 p-0 m-0">
+                  @for (claim of response.claims; track claim.type + ':' + claim.value) {
+                    <li class="grid gap-1 rounded-2xl bg-app-surface-muted px-3 py-3">
+                      <span class="font-bold">{{ claim.type }}</span>
+                      <span class="text-app-text-muted">{{ claim.value }}</span>
+                    </li>
+                  }
+                </ul>
+              } @else {
+                <p class="text-app-text-muted">The API returned no claims.</p>
+              }
+            </section>
+          }
+        }
+      }
+    </article>
+  </div>
+</section>

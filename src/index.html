@@ -5,6 +5,24 @@
   <title>Interactive CV Portfolio</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (() => {
+      const storageKey = 'portfolio.theme';
+      const documentElement = document.documentElement;
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+      try {
+        const savedTheme = localStorage.getItem(storageKey);
+        const theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : prefersDark ? 'dark' : 'light';
+        documentElement.setAttribute('data-theme', theme);
+        documentElement.style.colorScheme = theme;
+      } catch {
+        const theme = prefersDark ? 'dark' : 'light';
+        documentElement.setAttribute('data-theme', theme);
+        documentElement.style.colorScheme = theme;
+      }
+    })();
+  </script>
   <link rel="icon" type="image/x-icon" href="favicon.ico">
 </head>
 <body>

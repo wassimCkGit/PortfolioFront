@@ -6,6 +6,7 @@ import { provideAuth } from 'angular-auth-oidc-client';
 import { AuthService } from './core/auth/auth';
 import { authTokenInterceptor } from './core/auth/auth-token-interceptor';
 import { buildOidcConfiguration } from './core/auth/oidc-auth.config';
+import { ThemeService } from './core/theme/theme.service';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
@@ -17,6 +18,8 @@ export const appConfig: ApplicationConfig = {
     }),
     provideHttpClient(withInterceptors([authTokenInterceptor])),
     AuthService,
+    ThemeService,
     provideAppInitializer(() => inject(AuthService).initialize()),
+    provideAppInitializer(() => inject(ThemeService).initialize()),
   ]
 };

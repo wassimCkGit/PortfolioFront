@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+
+:root {
+  --app-bg: #fcfaf7;
+  --app-bg-alt: #f2ece3;
+  --app-surface: #ffffff;
+  --app-surface-muted: #f8f4ed;
+  --app-border: #1f2933;
+  --app-text: #1f2933;
+  --app-text-muted: #52606d;
+  --app-accent: #854d0e;
+  --app-accent-soft: #fff8eb;
+  --app-primary: #1f2933;
+  --app-primary-hover: #17212b;
+  --app-contrast-text: #fdfaf6;
+  --app-warm-glow: #c4a27e;
+  --app-warm-glow-soft: #c8b4a0;
+}
+
+@theme {
+  --color-app-bg: var(--app-bg);
+  --color-app-bg-alt: var(--app-bg-alt);
+  --color-app-surface: var(--app-surface);
+  --color-app-surface-muted: var(--app-surface-muted);
+  --color-app-border: var(--app-border);
+  --color-app-text: var(--app-text);
+  --color-app-text-muted: var(--app-text-muted);
+  --color-app-accent: var(--app-accent);
+  --color-app-accent-soft: var(--app-accent-soft);
+  --color-app-primary: var(--app-primary);
+  --color-app-primary-hover: var(--app-primary-hover);
+  --color-app-contrast-text: var(--app-contrast-text);
+  --color-app-warm-glow: var(--app-warm-glow);
+  --color-app-warm-glow-soft: var(--app-warm-glow-soft);
+}
+
+:root {
+  --color-app-bg: var(--app-bg);
+  --color-app-bg-alt: var(--app-bg-alt);
+  --color-app-surface: var(--app-surface);
+  --color-app-surface-muted: var(--app-surface-muted);
+  --color-app-border: var(--app-border);
+  --color-app-text: var(--app-text);
+  --color-app-text-muted: var(--app-text-muted);
+  --color-app-accent: var(--app-accent);
+  --color-app-accent-soft: var(--app-accent-soft);
+  --color-app-primary: var(--app-primary);
+  --color-app-primary-hover: var(--app-primary-hover);
+  --color-app-contrast-text: var(--app-contrast-text);
+  --color-app-warm-glow: var(--app-warm-glow);
+  --color-app-warm-glow-soft: var(--app-warm-glow-soft);
+}
+
+html[data-theme='dark'] {
+  --app-bg: #0f151b;
+  --app-bg-alt: #172028;
+  --app-surface: #1c2731;
+  --app-surface-muted: #24313d;
+  --app-border: #90a1b3;
+  --app-text: #edf3f8;
+  --app-text-muted: #a8b7c5;
+  --app-accent: #e2a15b;
+  --app-accent-soft: #41301f;
+  --app-primary: #e6edf4;
+  --app-primary-hover: #cfdbe6;
+  --app-contrast-text: #111821;
+  --app-warm-glow: #7d5f3f;
+  --app-warm-glow-soft: #5d4631;
+}

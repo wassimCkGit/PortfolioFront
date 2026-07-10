@@ -1,33 +1,105 @@
-<header class="navbar">
-  <div class="navbar__brand">
+<header
+  class="flex w-full flex-nowrap items-center justify-between gap-4 border-b border-app-border/15 bg-app-surface/90 px-4 py-4 text-app-text backdrop-blur-md min-[961px]:px-6"
+>
+  <div class="flex min-w-0 flex-nowrap items-center gap-4 min-[961px]:gap-6">
     <button
       aria-controls="portfolio-navigation"
       [attr.aria-expanded]="menuExpanded()"
-      class="navbar__menu-toggle"
+      class="min-h-11 shrink-0 rounded-full border border-app-border/15 bg-app-surface px-4 py-3 text-app-text min-[961px]:hidden"
       type="button"
       (click)="toggleMenu.emit()"
     >
       Menu
     </button>
 
-    <a class="navbar__home-link" routerLink="/">
-      <span class="navbar__eyebrow">CV Portfolio</span>
-      <span class="navbar__title">Interactive Resume Platform</span>
+    <button
+      aria-controls="portfolio-navigation"
+      [attr.aria-expanded]="!sidebarCollapsed()"
+      [attr.aria-label]="sidebarCollapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
+      class="hidden min-h-11 shrink-0 items-center rounded-full border border-app-border/15 bg-app-surface px-4 py-3 text-app-text min-[961px]:inline-flex"
+      type="button"
+      (click)="toggleSidebar.emit()"
+    >
+      {{ sidebarCollapsed() ? 'Expand sidebar' : 'Collapse sidebar' }}
+    </button>
+
+    <a class="min-w-0 text-app-text no-underline" routerLink="/">
+      <div class="flex min-w-0 items-center gap-3">
+        <span
+          aria-hidden="true"
+          class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-app-accent-soft text-sm font-bold text-app-accent"
+        >
+          CV
+        </span>
+        <div class="min-w-0">
+          <span class="block truncate text-xs font-semibold uppercase tracking-[0.14em] text-app-text-muted">
+            CV Portfolio
+          </span>
+          <span class="block truncate font-bold">Interactive Resume Platform</span>
+        </div>
+      </div>
     </a>
   </div>
 
-  <div class="navbar__actions">
+  <div class="flex shrink-0 flex-nowrap items-center justify-end gap-4 min-[961px]:gap-6">
+    <label
+      class="themeToggle st-sunMoonThemeToggleBtn shrink-0 rounded-full border border-app-border/15 bg-app-surface p-1 text-app-accent"
+      for="themeToggle"
+    >
+      <input
+        id="themeToggle"
+        class="themeToggleInput"
+        type="checkbox"
+        role="switch"
+        [checked]="isDarkTheme()"
+        [attr.aria-checked]="isDarkTheme()"
+        [attr.aria-label]="themeToggleLabel()"
+        (change)="toggleTheme()"
+      />
+      <svg
+        aria-hidden="true"
+        width="18"
+        height="18"
+        viewBox="0 0 20 20"
+        fill="currentColor"
+        stroke="none"
+      >
+        <mask id="moon-mask">
+          <rect x="0" y="0" width="20" height="20" fill="white"></rect>
+          <circle cx="11" cy="3" r="8" fill="black"></circle>
+        </mask>
+        <circle class="sunMoon" cx="10" cy="10" r="8" mask="url(#moon-mask)"></circle>
+        <g>
+          <circle class="sunRay sunRay1" cx="18" cy="10" r="1.5"></circle>
+          <circle class="sunRay sunRay2" cx="14" cy="16.928" r="1.5"></circle>
+          <circle class="sunRay sunRay3" cx="6" cy="16.928" r="1.5"></circle>
+          <circle class="sunRay sunRay4" cx="2" cy="10" r="1.5"></circle>
+          <circle class="sunRay sunRay5" cx="6" cy="3.1718" r="1.5"></circle>
+          <circle class="sunRay sunRay6" cx="14" cy="3.1718" r="1.5"></circle>
+        </g>
+      </svg>
+    </label>
+
     @if (authenticated()) {
-      <div aria-label="Authenticated user" class="navbar__user">
-        <span class="navbar__user-name">{{ user()?.name }}</span>
-        <span class="navbar__user-role">{{ user()?.headline }}</span>
+      <div aria-label="Authenticated user" class="hidden text-right min-[961px]:block">
+        <span class="block font-bold">{{ user()?.name }}</span>
+        <span class="block text-xs text-app-text-muted">{{ user()?.headline }}</span>
       </div>
 
-      <button class="navbar__action" type="button" (click)="signOut.emit()">
+      <button
+        class="min-h-11 shrink-0 rounded-full border border-app-border/15 bg-app-surface px-4 py-3 text-app-text"
+        type="button"
+        (click)="signOut.emit()"
+      >
         Sign out
       </button>
     } @else {
-      <a class="navbar__action navbar__action--link" routerLink="/login">Login</a>
+      <a
+        class="inline-flex min-h-11 shrink-0 items-center rounded-full border border-app-border/15 bg-app-surface px-4 py-3 text-app-text no-underline"
+        routerLink="/login"
+      >
+        Login
+      </a>
     }
   </div>
 </header>

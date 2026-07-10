@@ -11,6 +11,7 @@ import { NavigationItem } from '../../navigation/navigation-item';
 })
 export class SideMenu {
   readonly collapsed = input(false);
+  readonly mobileOpen = input(false);
   readonly items = input.required<readonly NavigationItem[]>();
   readonly navigate = output<void>();
 }

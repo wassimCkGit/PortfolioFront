@@ -2,11 +2,15 @@ html {
   color-scheme: light;
 }
 
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+
 body {
   margin: 0;
-  color: #1f2933;
+  color: var(--color-app-text);
   font-family: 'Segoe UI Variable Text', 'Segoe UI', sans-serif;
-  background: #fcfaf7;
+  background: var(--color-app-bg);
 }
 
 *,
@@ -33,7 +37,7 @@ input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 [tabindex]:focus-visible {
-  outline: 3px solid #854d0e;
+  outline: 3px solid var(--color-app-accent);
   outline-offset: 3px;
 }
 

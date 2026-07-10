@@ -1,0 +1,4 @@
+interface:
+  display_name: "Angular Feature Builder"
+  short_description: "Spec-first Angular feature workflow"
+  default_prompt: "Use $angular-feature-builder to inspect this repository, create the right spec or note, implement the feature, and validate the result."

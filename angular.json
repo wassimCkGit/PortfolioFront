@@ -30,9 +30,7 @@
                 "input": "public"
               }
             ],
-            "styles": [
-              "src/styles.scss"
-            ]
+            "styles": ["src/tailwind.css", "src/styles.scss"]
           },
           "configurations": {
             "production": {
@@ -73,9 +71,9 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "allowedHosts": ["isographical-fervid-gertrud.ngrok-free.dev"],
-           "options": {
-              "allowedHosts": ["isographical-fervid-gertrud.ngrok-free.dev"]
-            },
+          "options": {
+            "allowedHosts": ["isographical-fervid-gertrud.ngrok-free.dev"]
+          },
           "configurations": {
             "production": {
               "buildTarget": "portfolio-front:build:production"

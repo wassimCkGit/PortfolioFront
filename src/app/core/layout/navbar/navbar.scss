@@ -1,72 +1,95 @@
-.navbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem 1.5rem;
-  border-bottom: 1px solid rgb(31 41 51 / 0.12);
-  background: rgb(255 255 255 / 0.84);
-  backdrop-filter: blur(14px);
+.themeToggle {
+  width: 1.5rem;
 }
 
-.navbar__brand,
-.navbar__actions {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.navbar__menu-toggle,
-.navbar__action {
-  min-height: 2.75rem;
-  padding: 0.7rem 1rem;
-  border: 1px solid rgb(31 41 51 / 0.14);
-  border-radius: 999px;
-  background: #fff;
-  color: #1f2933;
-  font: inherit;
-}
-
-.navbar__action--link,
-.navbar__home-link {
-  text-decoration: none;
-}
-
-.navbar__home-link {
+.st-sunMoonThemeToggleBtn {
+  position: relative;
   display: inline-flex;
-  flex-direction: column;
-  color: #1f2933;
+  cursor: pointer;
 }
 
-.navbar__eyebrow,
-.navbar__user-role {
-  font-size: 0.8rem;
-  color: #52606d;
+.st-sunMoonThemeToggleBtn .themeToggleInput {
+  opacity: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  margin: 0;
+  cursor: pointer;
 }
 
-.navbar__title,
-.navbar__user-name {
-  font-weight: 700;
+.st-sunMoonThemeToggleBtn svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.4s ease;
+  transform: rotate(40deg);
+  pointer-events: none;
 }
 
-.navbar__user {
-  display: flex;
-  flex-direction: column;
-  text-align: right;
+.st-sunMoonThemeToggleBtn svg .sunMoon {
+  transform-origin: center center;
+  transition: inherit;
+  transform: scale(1);
 }
 
-@media (min-width: 961px) {
-  .navbar__menu-toggle {
-    display: none;
+.st-sunMoonThemeToggleBtn svg .sunRay {
+  transform-origin: center center;
+  transform: scale(0);
+}
+
+.st-sunMoonThemeToggleBtn svg mask > circle {
+  transition: transform 0.64s cubic-bezier(0.41, 0.64, 0.32, 1.575);
+  transform: translate(0, 0);
+}
+
+.st-sunMoonThemeToggleBtn svg .sunRay2 {
+  animation-delay: 0.05s !important;
+}
+
+.st-sunMoonThemeToggleBtn svg .sunRay3 {
+  animation-delay: 0.1s !important;
+}
+
+.st-sunMoonThemeToggleBtn svg .sunRay4 {
+  animation-delay: 0.17s !important;
+}
+
+.st-sunMoonThemeToggleBtn svg .sunRay5 {
+  animation-delay: 0.25s !important;
+}
+
+.st-sunMoonThemeToggleBtn svg .sunRay6 {
+  animation-delay: 0.29s !important;
+}
+
+.st-sunMoonThemeToggleBtn .themeToggleInput:focus-visible + svg {
+  outline: 3px solid var(--color-app-accent);
+  outline-offset: 5px;
+  border-radius: 999px;
+}
+
+.st-sunMoonThemeToggleBtn .themeToggleInput:checked + svg {
+  transform: rotate(90deg);
+}
+
+.st-sunMoonThemeToggleBtn .themeToggleInput:checked + svg mask > circle {
+  transform: translate(16px, -3px);
+}
+
+.st-sunMoonThemeToggleBtn .themeToggleInput:checked + svg .sunMoon {
+  transform: scale(0.55);
+}
+
+.st-sunMoonThemeToggleBtn .themeToggleInput:checked + svg .sunRay {
+  animation: showRay1832 0.4s ease 0s 1 forwards;
+}
+
+@keyframes showRay1832 {
+  0% {
+    transform: scale(0);
   }
-}
 
-@media (max-width: 960px) {
-  .navbar {
-    padding: 1rem;
-  }
-
-  .navbar__user {
-    display: none;
+  100% {
+    transform: scale(1);
   }
 }

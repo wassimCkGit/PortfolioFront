@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tailwind UI Refactor"
+  short_description: "Tailwind theme and layout refactor workflow"
+  default_prompt: "Use $tailwind-ui-refactor to inspect this repository, refactor the UI safely, and validate responsive accessible Tailwind-driven changes."

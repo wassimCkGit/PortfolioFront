@@ -1,22 +1,30 @@
-<a class="skip-link" href="#main-content">Skip to main content</a>
+<a
+  class="fixed left-4 top-[-4rem] z-10 rounded-xl bg-app-surface-muted px-4 py-3 text-app-text no-underline focus-visible:top-4"
+  href="#main-content"
+>
+  Skip to main content
+</a>
 
-<div class="shell">
+<div class="shell min-h-screen">
   <app-navbar
     [authenticated]="true"
     [menuExpanded]="menuOpen()"
+    [sidebarCollapsed]="sidebarCollapsed()"
     [user]="user()"
     (signOut)="logout()"
     (toggleMenu)="toggleMenu()"
+    (toggleSidebar)="toggleSidebarCollapse()"
   />
 
-  <div class="shell__body">
+  <div class="shell__body" [class.shell__body--sidebar-collapsed]="sideMenuCollapsed()">
     <app-side-menu
-      [collapsed]="!menuOpen()"
+      [collapsed]="sideMenuCollapsed()"
+      [mobileOpen]="menuOpen()"
       [items]="navigationItems()"
       (navigate)="closeMenu()"
     />
 
-    <main class="shell__content" id="main-content" tabindex="-1">
+    <main class="p-5 min-[961px]:p-8" id="main-content" tabindex="-1">
       <router-outlet />
     </main>
   </div>

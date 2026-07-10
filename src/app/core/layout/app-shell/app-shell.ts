@@ -15,6 +15,7 @@ import { SideMenu } from '../side-menu/side-menu';
 export class AppShell {
   readonly #authService = inject(AuthService);
   readonly menuOpen = signal(false);
+  readonly sidebarCollapsed = signal(false);
   readonly user = this.#authService.user;
   readonly navigationItems = computed(() => {
     const roles = this.user()?.roles ?? [];
@@ -27,9 +28,14 @@ export class AppShell {
       return roles.includes(item.requiredRole);
     });
   });
+  readonly sideMenuCollapsed = computed(() => this.sidebarCollapsed() && !this.menuOpen());
 
   toggleMenu(): void {
     this.menuOpen.update((value) => !value);
+  }
+
+  toggleSidebarCollapse(): void {
+    this.sidebarCollapsed.update((value) => !value);
   }
 
   closeMenu(): void {
