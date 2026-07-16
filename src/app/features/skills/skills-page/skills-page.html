@@ -1,0 +1,52 @@
+<section aria-labelledby="skills-title" class="grid gap-6 text-app-text">
+  <header class="rounded-3xl border border-app-border/15 bg-app-surface px-6 py-6 shadow-sm">
+    <p class="mb-2 text-xs font-bold tracking-[0.14em] uppercase text-app-accent">Private workspace</p>
+    <h1 id="skills-title" class="m-0">{{ section().label }}</h1>
+    <p class="mt-3 text-app-text-muted">{{ section().description }}</p>
+  </header>
+
+  @switch (state().status) {
+    @case ('loading') {
+      <app-status-message title="Loading skills" message="The API is loading capability categories." />
+    }
+    @case ('error') {
+      <app-status-message variant="error" title="Skills unavailable" [message]="state().errorMessage ?? ''" />
+    }
+    @case ('success') {
+      @if (state().data.length > 0) {
+        <div class="grid gap-4 min-[721px]:grid-cols-2">
+          @for (category of state().data; track category.id) {
+            <article class="rounded-3xl border border-app-border/15 bg-app-surface px-6 py-6 shadow-sm">
+              <div class="flex items-center justify-between gap-4">
+                <h2 class="m-0">{{ category.name }}</h2>
+                <span class="text-sm text-app-text-muted">{{ category.skills.length }} skills</span>
+              </div>
+
+              @if (category.skills.length > 0) {
+                <ul class="mt-4 grid gap-3 list-none p-0 m-0">
+                  @for (skill of category.skills; track skill.id) {
+                    <li class="rounded-2xl bg-app-surface-muted px-4 py-4">
+                      <div class="flex flex-wrap items-center justify-between gap-3">
+                        <strong>{{ skill.name }}</strong>
+                        <span class="text-sm text-app-text-muted">
+                          {{ skill.yearsOfExperience ?? 'N/A' }} years
+                        </span>
+                      </div>
+                      @if (skill.description) {
+                        <p class="mb-0 mt-2 text-app-text-muted">{{ skill.description }}</p>
+                      }
+                    </li>
+                  }
+                </ul>
+              } @else {
+                <p class="mb-0 mt-4 text-app-text-muted">No skills returned for this category.</p>
+              }
+            </article>
+          }
+        </div>
+      } @else {
+        <app-status-message title="No skills returned" message="The API returned no skill categories." />
+      }
+    }
+  }
+</section>

@@ -1,0 +1,64 @@
+<section aria-labelledby="contact-title" class="grid gap-6 text-app-text">
+  <header class="rounded-3xl border border-app-border/15 bg-app-surface px-6 py-6 shadow-sm">
+    <p class="mb-2 text-xs font-bold tracking-[0.14em] uppercase text-app-accent">Private workspace</p>
+    <h1 id="contact-title" class="m-0">{{ section().label }}</h1>
+    <p class="mt-3 text-app-text-muted">{{ section().description }}</p>
+  </header>
+
+  @switch (state().status) {
+    @case ('loading') {
+      <app-status-message title="Loading contact data" message="The API is loading contact details and languages." />
+    }
+    @case ('error') {
+      <app-status-message variant="error" title="Contact data unavailable" [message]="state().errorMessage ?? ''" />
+    }
+    @case ('success') {
+      @if (state().data; as data) {
+        <div class="grid gap-4 min-[721px]:grid-cols-2">
+          <article class="rounded-3xl border border-app-border/15 bg-app-surface px-6 py-6 shadow-sm">
+            <h2>Contact channels</h2>
+            <dl class="grid gap-3">
+              <div class="grid gap-1 border-b border-app-border/10 pb-3">
+                <dt class="font-bold">Email</dt>
+                <dd class="m-0 text-app-text-muted">{{ data.details.email ?? 'Unavailable' }}</dd>
+              </div>
+              <div class="grid gap-1 border-b border-app-border/10 pb-3">
+                <dt class="font-bold">Phone</dt>
+                <dd class="m-0 text-app-text-muted">{{ data.details.phone ?? 'Unavailable' }}</dd>
+              </div>
+              <div class="grid gap-1 border-b border-app-border/10 pb-3">
+                <dt class="font-bold">Location</dt>
+                <dd class="m-0 text-app-text-muted">{{ data.details.location ?? 'Unavailable' }}</dd>
+              </div>
+              <div class="grid gap-1">
+                <dt class="font-bold">Website</dt>
+                <dd class="m-0 text-app-text-muted">{{ data.details.websiteUrl ?? 'Unavailable' }}</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="rounded-3xl border border-app-border/15 bg-app-surface px-6 py-6 shadow-sm">
+            <h2>Languages</h2>
+            @if (data.languages.length > 0) {
+              <ul class="grid gap-3 list-none p-0 m-0">
+                @for (language of data.languages; track language.id) {
+                  <li class="rounded-2xl bg-app-surface-muted px-4 py-4">
+                    <div class="flex items-center justify-between gap-3">
+                      <strong>{{ language.name }}</strong>
+                      <span class="text-sm text-app-text-muted">{{ language.levelName }}</span>
+                    </div>
+                    @if (language.levelDescription) {
+                      <p class="mb-0 mt-2 text-app-text-muted">{{ language.levelDescription }}</p>
+                    }
+                  </li>
+                }
+              </ul>
+            } @else {
+              <p class="mb-0 text-app-text-muted">The API returned no languages.</p>
+            }
+          </article>
+        </div>
+      }
+    }
+  }
+</section>

@@ -9,16 +9,16 @@
     <article class="rounded-3xl border border-app-border/15 bg-app-surface px-6 py-6 shadow-sm">
       <h2>Purpose</h2>
       <p>
-        This placeholder establishes the route, title, and content region for the <strong>{{ section().label }}</strong>
-        module. Replace this area with the real feature when that section is implemented.
+        The current OpenAPI contract does not expose a dedicated endpoint for
+        <strong>{{ section().label }}</strong>. This route stays as a placeholder until the backend adds one.
       </p>
     </article>
 
     <article class="rounded-3xl border border-app-border/15 bg-app-surface px-6 py-6 shadow-sm">
-      <h2>Suggested next step</h2>
+      <h2>API status</h2>
       <p>
-        Add a dedicated feature component or child route for this section, then update the shared navigation model if
-        the information architecture evolves.
+        The frontend API layer is now wired for the endpoints present in `ai/context/openapi.json`. Adding a new
+        section here should start with an OpenAPI contract update.
       </p>
       <a class="text-app-text" routerLink="/app/overview">Back to overview</a>
     </article>

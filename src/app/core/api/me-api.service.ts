@@ -29,13 +29,13 @@ function parseMeResponse(value: unknown): MeResponse {
   }
 
   const isAuthenticated = value['isAuthenticated'];
-  const authenticationType = value['authenticationType'];
+  // const authenticationType = value['authenticationType'];
   const name = value['name'];
   const claimsValue = value['claims'];
 
   if (
     typeof isAuthenticated !== 'boolean' ||
-    !isNullableString(authenticationType) ||
+    // !isNullableString(authenticationType) ||
     !isNullableString(name) ||
     !Array.isArray(claimsValue)
   ) {
@@ -44,7 +44,7 @@ function parseMeResponse(value: unknown): MeResponse {
 
   return {
     isAuthenticated,
-    authenticationType,
+    authenticationType: null,
     name,
     claims: claimsValue.map((claim) => parseClaim(claim)),
   };

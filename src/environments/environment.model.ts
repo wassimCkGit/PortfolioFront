@@ -12,6 +12,7 @@ export interface OidcEnvironmentConfig {
 }
 
 export interface AppEnvironment {
+  readonly apiUrl: string;
   readonly apiBaseUrl: string;
   readonly production: boolean;
   readonly appName: string;

@@ -3,6 +3,7 @@ import type { AppEnvironment } from './environment.model';
 export type { AppEnvironment, AuthMode, OidcEnvironmentConfig } from './environment.model';
 
 export const environment: AppEnvironment = {
+  apiUrl: 'https://localhost:32768',
   apiBaseUrl: 'https://localhost:32768',
   production: true,
   appName: 'Interactive CV Portfolio',

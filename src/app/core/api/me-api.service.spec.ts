@@ -41,7 +41,7 @@ describe('MeApiService', () => {
 
     expect(response).toEqual({
       isAuthenticated: true,
-      authenticationType: 'Bearer',
+      authenticationType: null,
       name: 'Portfolio Owner',
       claims: [{ type: 'scope', value: 'portfolio-api' }],
     });

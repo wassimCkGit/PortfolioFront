@@ -1,0 +1,189 @@
+<section aria-labelledby="admin-title" class="grid gap-6 text-app-text">
+  <header class="rounded-3xl border border-app-border/15 bg-app-surface px-6 py-6 shadow-sm">
+    <p class="mb-2 text-xs font-bold tracking-[0.14em] uppercase text-app-accent">Private workspace</p>
+    <h1 id="admin-title" class="m-0">{{ section().label }}</h1>
+    <p class="mt-3 text-app-text-muted">{{ section().description }}</p>
+  </header>
+
+  <div class="grid gap-4 min-[1000px]:grid-cols-[2fr_1fr]">
+    <article class="rounded-3xl border border-app-border/15 bg-app-surface px-6 py-6 shadow-sm">
+      <div class="flex items-center justify-between gap-4">
+        <h2 class="m-0">Intake questions</h2>
+        @if (intakeSubmissionState().status === 'success') {
+          <span class="text-sm text-app-success">Answers submitted</span>
+        }
+      </div>
+
+      @switch (questionsState().status) {
+        @case ('loading') {
+          <div class="mt-4">
+            <app-status-message title="Loading intake" message="The API is loading intake questions." />
+          </div>
+        }
+        @case ('error') {
+          <div class="mt-4">
+            <app-status-message variant="error" title="Intake unavailable" [message]="questionsState().errorMessage ?? ''" />
+          </div>
+        }
+        @case ('success') {
+          @if (questionsState().data.length > 0) {
+            <form class="mt-4 grid gap-6" (submit)="$event.preventDefault(); submitIntakeAnswers()">
+              @for (question of questionsState().data; track question.id) {
+                <fieldset class="grid gap-3 rounded-2xl border border-app-border/10 px-4 py-4">
+                  <legend class="px-2 font-bold">{{ question.label }}</legend>
+
+                  @if (question.helpText) {
+                    <p class="m-0 text-sm text-app-text-muted">{{ question.helpText }}</p>
+                  }
+
+                  @if (isMultiChoiceQuestion(question)) {
+                    <div class="grid gap-2">
+                      @for (option of question.options; track option.id) {
+                        <label class="flex items-center gap-3">
+                          <input
+                            type="checkbox"
+                            [checked]="multiAnswerValue(question.id).includes(option.id)"
+                            (change)="toggleMultiOption(question.id, option.id, $any($event.target).checked)"
+                          />
+                          <span>{{ option.label }}</span>
+                        </label>
+                      }
+                    </div>
+                  } @else if (isBooleanQuestion(question)) {
+                    <div class="flex flex-wrap gap-3">
+                      <label class="flex items-center gap-2">
+                        <input
+                          type="radio"
+                          [name]="question.id"
+                          [checked]="singleAnswerValue(question.id).booleanValue === true"
+                          (change)="updateBooleanValue(question.id, true)"
+                        />
+                        <span>Yes</span>
+                      </label>
+                      <label class="flex items-center gap-2">
+                        <input
+                          type="radio"
+                          [name]="question.id"
+                          [checked]="singleAnswerValue(question.id).booleanValue === false"
+                          (change)="updateBooleanValue(question.id, false)"
+                        />
+                        <span>No</span>
+                      </label>
+                    </div>
+                  } @else if (isSingleChoiceQuestion(question)) {
+                    <div class="grid gap-2">
+                      @for (option of question.options; track option.id) {
+                        <label class="flex items-center gap-3">
+                          <input
+                            type="radio"
+                            [name]="question.id"
+                            [checked]="singleAnswerValue(question.id).optionId === option.id"
+                            (change)="updateOptionId(question.id, option.id)"
+                          />
+                          <span>{{ option.label }}</span>
+                        </label>
+                      }
+                    </div>
+                  } @else {
+                    <textarea
+                      class="min-h-28 rounded-2xl border border-app-border/15 bg-transparent px-4 py-3 text-app-text"
+                      [value]="singleAnswerValue(question.id).freeTextValue"
+                      (input)="updateFreeText(question.id, $any($event.target).value)"
+                    ></textarea>
+                  }
+                </fieldset>
+              }
+
+              <div class="grid gap-3">
+                <button
+                  type="submit"
+                  class="min-h-11 rounded-full border border-app-primary bg-app-primary px-4 py-3 text-app-contrast-text hover:bg-app-primary-hover"
+                  [disabled]="intakeSubmissionState().status === 'loading'"
+                >
+                  {{ intakeSubmissionState().status === 'loading' ? 'Submitting answers...' : 'Submit answers' }}
+                </button>
+
+                @if (intakeSubmissionState().status === 'error') {
+                  <app-status-message
+                    variant="error"
+                    title="Intake submission failed"
+                    [message]="intakeSubmissionState().errorMessage ?? ''"
+                  />
+                }
+              </div>
+            </form>
+          } @else {
+            <div class="mt-4">
+              <app-status-message title="No intake questions returned" message="The API returned an empty intake question set." />
+            </div>
+          }
+        }
+      }
+    </article>
+
+    <article class="rounded-3xl border border-app-border/15 bg-app-surface px-6 py-6 shadow-sm">
+      <h2 class="m-0">Consent update</h2>
+      <p class="mt-3 text-app-text-muted">
+        Submit a typed `POST /api/me/consents` request without exposing tokens in the UI layer.
+      </p>
+
+      <form class="mt-4 grid gap-4" (submit)="$event.preventDefault(); submitConsent()">
+        <label class="grid gap-2">
+          <span class="font-bold">Consent type</span>
+          <input
+            class="min-h-11 rounded-2xl border border-app-border/15 bg-transparent px-4 py-3 text-app-text"
+            [value]="consentDraft().consentType"
+            (input)="updateConsentField('consentType', $any($event.target).value)"
+          />
+        </label>
+
+        <label class="grid gap-2">
+          <span class="font-bold">Privacy policy ID</span>
+          <input
+            class="min-h-11 rounded-2xl border border-app-border/15 bg-transparent px-4 py-3 text-app-text"
+            [value]="consentDraft().privacyPolicyId"
+            (input)="updateConsentField('privacyPolicyId', $any($event.target).value)"
+          />
+        </label>
+
+        <label class="grid gap-2">
+          <span class="font-bold">Source</span>
+          <input
+            class="min-h-11 rounded-2xl border border-app-border/15 bg-transparent px-4 py-3 text-app-text"
+            [value]="consentDraft().source"
+            (input)="updateConsentField('source', $any($event.target).value)"
+          />
+        </label>
+
+        <label class="flex items-center gap-3">
+          <input
+            type="checkbox"
+            [checked]="consentDraft().isGranted"
+            (change)="updateConsentField('isGranted', $any($event.target).checked)"
+          />
+          <span>Consent granted</span>
+        </label>
+
+        <button
+          type="submit"
+          class="min-h-11 rounded-full border border-app-primary bg-app-primary px-4 py-3 text-app-contrast-text hover:bg-app-primary-hover"
+          [disabled]="consentSubmissionState().status === 'loading'"
+        >
+          {{ consentSubmissionState().status === 'loading' ? 'Saving consent...' : 'Save consent' }}
+        </button>
+
+        @if (consentSubmissionState().status === 'success') {
+          <app-status-message variant="success" title="Consent saved" message="The API accepted the consent update." />
+        }
+
+        @if (consentSubmissionState().status === 'error') {
+          <app-status-message
+            variant="error"
+            title="Consent save failed"
+            [message]="consentSubmissionState().errorMessage ?? ''"
+          />
+        }
+      </form>
+    </article>
+  </div>
+</section>
